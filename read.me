@@ -1,0 +1,147 @@
+# 📊 EDA Toolkit
+
+A lightweight, plug-and-play **Exploratory Data Analysis (EDA)** tool for Python.
+Drop any dataset on it and instantly get a full console report + saved charts — no notebooks, no setup hassle.
+
+---
+
+🚀 Features
+
+- ✅ Auto-detects CSV, Excel, and Parquet files
+- ✅ Prints a full data profile in the terminal
+- ✅ Saves distribution histograms as PNG
+- ✅ Generates a correlation heatmap
+- ✅ Deep-dives into a target column (great for ML prep)
+- ✅ Flags outliers using z-score method
+- ✅ Beautiful dark-themed charts
+
+---
+ 📦 Installation
+
+Clone the repo and install dependencies:
+
+```bash
+git clone https://github.com/YOUR_USERNAME/YOUR_REPO.git
+cd YOUR_REPO
+pip install pandas matplotlib seaborn scipy
+```
+
+---
+
+## 🛠️ Usage
+
+### Basic
+```bash
+python eda_toolkit.py --file your_data.csv
+```
+
+### With correlation heatmap
+```bash
+python eda_toolkit.py --file your_data.csv --corr
+```
+
+### With target column analysis
+```bash
+python eda_toolkit.py --file your_data.csv --target price
+```
+
+### Full analysis
+```bash
+python eda_toolkit.py --file your_data.csv --target price --corr --out results
+```
+
+---
+
+## ⚙️ Arguments
+
+| Argument | Description | Default |
+|---|---|---|
+| `--file` | Path to your dataset (CSV / Excel / Parquet) | *(required)* |
+| `--target` | Column name to analyze as target variable | None |
+| `--corr` | Generate a correlation heatmap | False |
+| `--out` | Folder to save output charts | `eda_output` |
+
+---
+
+## 📋 Console Report Sections
+
+| Section | What it shows |
+|---|---|
+| **Overview** | Shape, memory usage, duplicate rows |
+| **Missing Values** | Which columns have gaps and by how much |
+| **Numeric Summary** | Mean, std, min, max, skew, kurtosis |
+| **Categorical Summary** | Unique values and top categories |
+| **Outliers** | Columns with extreme values (z > 3.0) |
+
+---
+
+## 📊 Output Charts
+
+All charts are saved to the `eda_output/` folder (or whatever you set with `--out`):
+
+- `distributions.png` — histogram for every numeric column
+- `correlation.png` — heatmap of feature correlations *(with `--corr`)*
+- `target_<name>.png` — distribution + box plot of target column *(with `--target`)*
+
+---
+
+## 🧪 Example
+
+```bash
+python eda_toolkit.py --file titanic.csv --target Survived --corr
+```
+
+```
+✓  Loaded 'titanic.csv'  →  891 rows × 12 columns
+
+──────────────── OVERVIEW ────────────────
+  Shape        : 891 rows × 12 columns
+  Memory usage : 83.6 KB
+  Duplicates   : 0
+
+──────────────── MISSING VALUES ──────────
+  Cabin      687  77.1%
+  Age        177  19.86%
+  Embarked     2   0.22%
+
+──────────────── OUTLIERS ────────────────
+  Fare     116 outliers  (>3σ, 13.0%)
+  ...
+
+✓  EDA complete. Charts saved to ./eda_output/
+```
+
+---
+
+## 📁 Project Structure
+
+```
+your-repo/
+├── eda_toolkit.py   # Main script
+├── README.md        # You are here
+└── eda_output/      # Auto-created when you run the tool
+    ├── distributions.png
+    ├── correlation.png
+    └── target_price.png
+```
+
+---
+
+## 🧰 Built With
+
+- [Pandas](https://pandas.pydata.org/) — data loading & analysis
+- [Matplotlib](https://matplotlib.org/) — chart rendering
+- [Seaborn](https://seaborn.pydata.org/) — styled visualizations
+- [SciPy](https://scipy.org/) — outlier detection
+
+---
+
+## 📄 License
+
+MIT License — free to use, modify, and distribute.
+
+---
+
+## 🙋 Author
+
+Made by **Siddhi** · [GitHub](https://github.com/Siddhi-31)
